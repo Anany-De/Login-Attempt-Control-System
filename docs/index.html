@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Login Attempt Control Demo</title>
+<style>body{font:16px system-ui;background:#eef2f7;color:#172338;display:grid;place-items:center;min-height:100vh;margin:0}main{background:white;padding:28px;border-radius:16px;width:min(380px,85vw);box-shadow:0 8px 30px #0002}label,input,button{display:block;width:100%;box-sizing:border-box}input,button{padding:12px;margin:8px 0 16px;border:1px solid #aab5c5;border-radius:8px;font:inherit}button{background:#174b91;color:white;cursor:pointer}button:disabled{opacity:.5}progress{width:100%}small{color:#475569}</style>
+<main><h1>Secure Login Demo</h1><p>Three failures trigger a 30-second lockout.</p><form id="form"><label for="user">Username</label><input id="user" value="admin" required><label for="pw">Password</label><input id="pw" type="password" required><button id="submit">Login</button></form><progress id="bar" max="3" value="0"></progress><p id="count">3 attempts remaining</p><p id="status" role="status" aria-live="polite">Ready</p><button id="reset">Restart demo</button><small>Demo credentials: admin / Admin@123. Educational browser simulation only; do not enter real credentials.</small></main>
+<script>
+const $=id=>document.getElementById(id);
+let failures=0,until=0,success=false;
+function render(){
+ const remaining=Math.max(0,Math.ceil((until-Date.now())/1000));
+ if(until&&!remaining){until=0;failures=0;$('status').textContent='Account unlocked. Try again.';}
+ $('submit').disabled=$('user').disabled=$('pw').disabled=remaining>0||success;
+ $('bar').value=failures;$('count').textContent=(3-failures)+' attempts remaining';
+ if(remaining)$('status').textContent='Access denied. Account locked for '+remaining+' seconds.';
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();render();if(until||success)return;
+ if($('user').value==='admin'&&$('pw').value==='Admin@123'){success=true;failures=0;$('status').textContent='Login successful. Access granted!';}
+ else{failures++;if(failures>=3)until=Date.now()+30000;else $('status').textContent='Incorrect credentials.';}
+ $('pw').value='';render();});
+$('reset').onclick=()=>{failures=0;until=0;success=false;$('user').value='admin';$('pw').value='';$('status').textContent='Ready';render();};
+setInterval(render,200);render();
+</script></html>
