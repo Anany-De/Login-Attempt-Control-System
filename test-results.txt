@@ -1,0 +1,11 @@
+test_correct_password (test_login.LoginTests.test_correct_password) ... ok
+test_expiry (test_login.LoginTests.test_expiry) ... ok
+test_lockout (test_login.LoginTests.test_lockout) ... ok
+test_remaining_attempts (test_login.LoginTests.test_remaining_attempts) ... ok
+test_reset_after_success (test_login.LoginTests.test_reset_after_success) ... ok
+test_wrong_username (test_login.LoginTests.test_wrong_username) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.928s
+
+OK
